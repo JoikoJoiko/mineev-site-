@@ -1,0 +1,39 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #202020;
+    color: var(--color-text);
+}
+
+a {
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(100% - 32px, var(--container-width));
+    margin: 0 auto;
+}
+
+.section {
+    padding: 64px 0;
+    background: var(--color-bg);
+}
+
+.section h2 {
+    margin: 0 0 32px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: clamp(24px, 4vw, 40px);
+}

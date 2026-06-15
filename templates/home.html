@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}Сайт преподавателя{% endblock %}
+
+{% block content %}
+
+<section class="section hero-section">
+    <div class="container hero-grid">
+        <div class="photo-placeholder">
+            Фото
+        </div>
+
+        <div class="teacher-info">
+            <h1>Минчев Александр Иванович</h1>
+            <p>Преподаватель физической культуры</p>
+            <p>
+                1983 года рождения. Преподаватель физической культуры
+                высшей категории. В 2000 году окончил Чувашский государственный
+                педагогический университет им. И. Я. Яковлева по специальности
+                физическая культура.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="work">
+    <div class="container">
+        <h2>О моей работе</h2>
+        <div class="media-slider">
+            <button type="button" class="slider-btn">‹</button>
+            <div class="media-frame">Видео / фото</div>
+            <button type="button" class="slider-btn">›</button>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="news">
+    <div class="container">
+        <h2>Новости</h2>
+        <div class="cards-list">
+            <article class="news-card">
+                <div>
+                    <small>01.01.2025</small>
+                    <h3>Заголовок</h3>
+                    <p>Краткое описание</p>
+                </div>
+                <div class="card-image">Фото</div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="schedule">
+    <div class="container">
+        <h2>Расписание занятий</h2>
+        <div class="file-icons">
+            <a href="#" class="file-icon">1 семестр</a>
+            <a href="#" class="file-icon">2 семестр</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="resources">
+    <div class="container">
+        <h2>Ресурсы и документы</h2>
+        <div class="documents-list">
+            <div class="document-row">
+                <div>
+                    <small>01.01.2025</small>
+                    <h3>Заголовок</h3>
+                    <p>Краткое описание</p>
+                </div>
+                <a href="#" class="btn">Скачать</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="club">
+    <div class="container">
+        <h2>ССК “ПРОФИ”</h2>
+        <a href="#">Группа в ВК</a>
+        <div class="media-frame">Видео</div>
+    </div>
+</section>
+
+<section class="section" id="gto">
+    <div class="container">
+        <h2>Нормы ВСК ГТО</h2>
+        <p>Ступени</p>
+
+        <div class="gto-scroll">
+            <a href="#" class="gto-card">1</a>
+            <a href="#" class="gto-card">2</a>
+            <a href="#" class="gto-card">3</a>
+            <a href="#" class="gto-card">4</a>
+            <a href="#" class="gto-card">5</a>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer" id="contacts">
+    <div class="container footer-grid">
+        <div>
+            <h2>Контактная информация</h2>
+            <a href="#">Я в ВКонтакте</a>
+            <a href="#">Я в Одноклассниках</a>
+        </div>
+
+        <div>
+            <p>89063857003</p>
+            <p>Fizruk_1983@mail.ru</p>
+        </div>
+
+        <div>
+            <small>2025–2026 © Сайт преподавателя</small>
+        </div>
+    </div>
+</footer>
+
+{% endblock %}
