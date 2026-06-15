@@ -20,6 +20,7 @@ def home(request):
     teacher = TeacherProfile.objects.first()
     club = SportClubBlock.objects.filter(is_active=True).first()
     contacts = ContactInfo.objects.first()
+    gto_stages = GtoStage.objects.filter(is_active=True)
 
     context = {
         'site_settings': site_settings,
@@ -29,7 +30,8 @@ def home(request):
         'schedule_files': ScheduleFile.objects.filter(is_active=True),
         'resource_documents': ResourceDocument.objects.filter(is_active=True),
         'club': club,
-        'gto_stages': GtoStage.objects.filter(is_active=True),
+        'gto_stages': gto_stages,
+        'first_gto_stage': gto_stages.first(),
         'contacts': contacts,
         'current_year': date.today().year,
     }

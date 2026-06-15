@@ -3,7 +3,15 @@
 <html lang="ru" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Сайт преподавателя{% endblock %}</title>
+
+    <title>
+        {% if site_settings %}
+            {{ site_settings.site_title }}
+        {% else %}
+            Сайт преподавателя
+        {% endif %}
+    </title>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="{% static 'css/theme.css' %}">
@@ -14,7 +22,13 @@
 
 <header class="site-header">
     <div class="container header-inner">
-        <a href="#top" class="logo">home</a>
+        <a href="#top" class="logo">
+            {% if site_settings and site_settings.header_logo_text %}
+                {{ site_settings.header_logo_text }}
+            {% else %}
+                home
+            {% endif %}
+        </a>
 
         <nav class="main-nav">
             <a href="#work">О моей работе</a>

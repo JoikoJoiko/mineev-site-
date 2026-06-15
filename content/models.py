@@ -180,7 +180,7 @@ class ScheduleFile(ActiveOrderedModel):
     file = models.FileField(
         'Файл расписания',
         upload_to='schedule/',
-        validators=[validate_document_size, validate_document_extension],
+        validators=[validate_document_size],
     )
 
     uploaded_at = models.DateTimeField('Дата загрузки', auto_now_add=True)
@@ -201,7 +201,7 @@ class ResourceDocument(ActiveOrderedModel):
     file = models.FileField(
         'Файл',
         upload_to='documents/',
-        validators=[validate_document_size, validate_document_extension],
+        validators=[validate_document_size],
     )
 
     uploaded_at = models.DateTimeField('Дата загрузки', auto_now_add=True)
@@ -247,7 +247,7 @@ class GtoStage(ActiveOrderedModel):
     file = models.FileField(
         'Файл с нормами',
         upload_to='gto/',
-        validators=[validate_document_size, validate_document_extension],
+        validators=[validate_document_size],
     )
 
     class Meta:
