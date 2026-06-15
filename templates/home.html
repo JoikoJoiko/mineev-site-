@@ -120,7 +120,25 @@
         <div class="file-icons">
             {% for item in schedule_files %}
                 <a href="{{ item.file.url }}" class="file-icon" download>
-                    {{ item.title }}
+                    <span class="file-icon__paper">
+                        <span class="file-icon__fold"></span>
+
+                        <span class="file-icon__lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+
+                        <span class="file-icon__type">
+                            {{ item.file_extension }}
+                        </span>
+                    </span>
+
+                    <span class="file-icon__title">{{ item.title }}</span>
+
+                    {% if item.description %}
+                        <small class="file-icon__desc">{{ item.description }}</small>
+                    {% endif %}
                 </a>
             {% empty %}
                 <p class="empty-text">Файлы расписания пока не добавлены.</p>

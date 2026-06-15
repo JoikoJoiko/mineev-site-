@@ -190,9 +190,12 @@ class ScheduleFile(ActiveOrderedModel):
         verbose_name_plural = 'Расписание занятий'
         ordering = ['sort', 'id']
 
+    @property
+    def file_extension(self):
+        return Path(self.file.name).suffix.replace('.', '').upper()
+
     def __str__(self):
         return self.title
-
 
 class ResourceDocument(ActiveOrderedModel):
     title = models.CharField('Название', max_length=255)

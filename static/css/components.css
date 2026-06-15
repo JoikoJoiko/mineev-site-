@@ -206,16 +206,116 @@
 .file-icons {
     display: flex;
     justify-content: center;
-    gap: 64px;
+    gap: 32px;
     flex-wrap: wrap;
 }
 
 .file-icon {
-    width: 120px;
-    min-height: 140px;
+    width: 180px;
+    min-height: 230px;
     display: grid;
-    place-items: end center;
+    justify-items: center;
+    align-content: start;
+    gap: 12px;
+    padding: 22px 18px;
     text-decoration: none;
+    border-radius: var(--radius-lg);
+    background:
+        linear-gradient(180deg, var(--color-card), var(--color-surface));
+    border: 1px solid var(--color-accent-border);
+    box-shadow: var(--shadow-accent);
+    color: var(--color-text);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.file-icon:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-accent);
+    box-shadow: 0 20px 48px rgba(29, 155, 240, 0.24);
+}
+
+.file-icon__paper {
+    position: relative;
+    width: 86px;
+    height: 112px;
+    display: block;
+    border-radius: 12px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.96), var(--color-accent-soft));
+    border: 2px solid var(--color-accent);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+        0 14px 28px rgba(29, 155, 240, 0.16);
+    overflow: hidden;
+}
+
+.file-icon__fold {
+    position: absolute;
+    right: -2px;
+    top: -2px;
+    width: 28px;
+    height: 28px;
+    background:
+        linear-gradient(135deg, var(--color-card) 0%, var(--color-accent-soft) 100%);
+    border-left: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+    border-radius: 0 10px 0 8px;
+}
+
+.file-icon__lines {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 36px;
+    display: grid;
+    gap: 8px;
+}
+
+.file-icon__lines span {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-accent-border);
+}
+
+.file-icon__lines span:nth-child(2) {
+    width: 75%;
+}
+
+.file-icon__lines span:nth-child(3) {
+    width: 55%;
+}
+
+.file-icon__type {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    min-width: 44px;
+    padding: 4px 7px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.file-icon__title {
+    max-width: 100%;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.file-icon__desc {
+    color: var(--color-muted);
+    text-align: center;
+    line-height: 1.35;
 }
 
 .gto-scroll {
