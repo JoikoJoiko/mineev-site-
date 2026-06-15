@@ -1,11 +1,17 @@
 :root {
-    --color-bg: #b9b9b9;
-    --color-surface: #eeeeee;
+    --color-bg: #eaf6fb;
+    --color-surface: #f7fbfd;
     --color-card: #ffffff;
-    --color-text: #111111;
-    --color-muted: #555555;
-    --color-border: rgba(0, 0, 0, 0.12);
-    --color-accent: #111111;
+    --color-text: #111827;
+    --color-muted: #5f6f7a;
+    --color-border: rgba(14, 116, 144, 0.16);
+
+    --color-accent: #1d9bf0;
+    --color-accent-dark: #0b72b9;
+    --color-accent-soft: rgba(29, 155, 240, 0.12);
+    --color-accent-border: rgba(29, 155, 240, 0.3);
+
+    --shadow-accent: 0 12px 32px rgba(29, 155, 240, 0.16);
 
     --container-width: 1120px;
     --radius-md: 12px;
@@ -19,5 +25,11 @@ html[data-theme="dark"] {
     --color-text: #f2f2f2;
     --color-muted: #b5b5b5;
     --color-border: rgba(255, 255, 255, 0.12);
-    --color-accent: #ffffff;
+
+    --color-accent: #38bdf8;
+    --color-accent-dark: #0ea5e9;
+    --color-accent-soft: rgba(56, 189, 248, 0.16);
+    --color-accent-border: rgba(56, 189, 248, 0.4);
+
+    --shadow-accent: 0 12px 36px rgba(56, 189, 248, 0.18);
 }
