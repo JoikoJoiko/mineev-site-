@@ -181,11 +181,12 @@
                 <p class="section-description">{{ club.description|linebreaksbr }}</p>
             {% endif %}
 
-            {% if club.vk_url %}
-                <a href="{{ club.vk_url }}" target="_blank" rel="noopener" class="section-link">
-                    Группа в ВК
-                </a>
-            {% endif %}
+{% if club.vk_url %}
+    <a href="{{ club.vk_url }}" target="_blank" rel="noopener" class="vk-button">
+        <span class="vk-button__icon">VK</span>
+        <span class="vk-button__text">Перейти в группу ВКонтакте</span>
+    </a>
+{% endif %}
 
             <div class="media-frame">
                 {% if club.video_file %}
