@@ -1,24 +1,40 @@
 {% extends 'base.html' %}
 
-{% block title %}Сайт преподавателя{% endblock %}
+{% block title %}
+    {% if site_settings %}
+        {{ site_settings.site_title }}
+    {% else %}
+        Сайт преподавателя
+    {% endif %}
+{% endblock %}
 
 {% block content %}
 
 <section class="section hero-section">
     <div class="container hero-grid">
         <div class="photo-placeholder">
-            Фото
+            {% if teacher and teacher.photo %}
+                <img src="{{ teacher.photo.url }}" alt="{{ teacher.full_name }}" class="teacher-photo">
+            {% else %}
+                Фото
+            {% endif %}
         </div>
 
         <div class="teacher-info">
-            <h1>Минчев Александр Иванович</h1>
-            <p>Преподаватель физической культуры</p>
-            <p>
-                1983 года рождения. Преподаватель физической культуры
-                высшей категории. В 2000 году окончил Чувашский государственный
-                педагогический университет им. И. Я. Яковлева по специальности
-                физическая культура.
-            </p>
+            {% if teacher %}
+                <h1>{{ teacher.full_name }}</h1>
+
+                {% if teacher.position %}
+                    <p class="teacher-position">{{ teacher.position }}</p>
+                {% endif %}
+
+                {% if teacher.description %}
+                    <p>{{ teacher.description|linebreaksbr }}</p>
+                {% endif %}
+            {% else %}
+                <h1>Профиль преподавателя не заполнен</h1>
+                <p>Добавьте информацию в админке.</p>
+            {% endif %}
         </div>
     </div>
 </section>
@@ -26,26 +42,73 @@
 <section class="section" id="work">
     <div class="container">
         <h2>О моей работе</h2>
-        <div class="media-slider">
-            <button type="button" class="slider-btn">‹</button>
-            <div class="media-frame">Видео / фото</div>
-            <button type="button" class="slider-btn">›</button>
-        </div>
+
+        {% if work_media %}
+            <div class="media-slider" data-slider="work">
+                <button type="button" class="slider-btn" data-slider-prev>‹</button>
+
+                <div class="media-frame">
+                    {% for item in work_media %}
+                        <div class="media-slide {% if forloop.first %}is-active{% endif %}">
+                            {% if item.media_type == 'image' and item.image %}
+                                <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                            {% elif item.media_type == 'video_file' and item.video_file %}
+                                <video src="{{ item.video_file.url }}" controls></video>
+                            {% elif item.media_type == 'video_url' and item.video_url %}
+                                <a href="{{ item.video_url }}" target="_blank" rel="noopener">
+                                    Открыть видео
+                                </a>
+                            {% endif %}
+
+                            {% if item.title %}
+                                <h3>{{ item.title }}</h3>
+                            {% endif %}
+
+                            {% if item.description %}
+                                <p>{{ item.description }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <button type="button" class="slider-btn" data-slider-next>›</button>
+            </div>
+        {% else %}
+            <p class="empty-text">Материалы пока не добавлены.</p>
+        {% endif %}
     </div>
 </section>
 
 <section class="section" id="news">
     <div class="container">
         <h2>Новости</h2>
+
         <div class="cards-list">
-            <article class="news-card">
-                <div>
-                    <small>01.01.2025</small>
-                    <h3>Заголовок</h3>
-                    <p>Краткое описание</p>
-                </div>
-                <div class="card-image">Фото</div>
-            </article>
+            {% for post in news_posts %}
+                <article class="news-card">
+                    <div>
+                        <small>{{ post.published_at|date:"d.m.Y" }}</small>
+                        <h3>{{ post.title }}</h3>
+                        <p>{{ post.text|truncatechars:120 }}</p>
+
+                        {% if post.source_url %}
+                            <a href="{{ post.source_url }}" target="_blank" rel="noopener">
+                                Читать полностью
+                            </a>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-image">
+                        {% if post.image %}
+                            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                        {% else %}
+                            Фото
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <p class="empty-text">Новости пока не добавлены.</p>
+            {% endfor %}
         </div>
     </div>
 </section>
@@ -53,9 +116,15 @@
 <section class="section" id="schedule">
     <div class="container">
         <h2>Расписание занятий</h2>
+
         <div class="file-icons">
-            <a href="#" class="file-icon">1 семестр</a>
-            <a href="#" class="file-icon">2 семестр</a>
+            {% for item in schedule_files %}
+                <a href="{{ item.file.url }}" class="file-icon" download>
+                    {{ item.title }}
+                </a>
+            {% empty %}
+                <p class="empty-text">Файлы расписания пока не добавлены.</p>
+            {% endfor %}
         </div>
     </div>
 </section>
@@ -63,38 +132,84 @@
 <section class="section" id="resources">
     <div class="container">
         <h2>Ресурсы и документы</h2>
+
         <div class="documents-list">
-            <div class="document-row">
-                <div>
-                    <small>01.01.2025</small>
-                    <h3>Заголовок</h3>
-                    <p>Краткое описание</p>
+            {% for document in resource_documents %}
+                <div class="document-row">
+                    <div>
+                        <small>{{ document.uploaded_at|date:"d.m.Y" }}</small>
+                        <h3>{{ document.title }}</h3>
+
+                        {% if document.description %}
+                            <p>{{ document.description }}</p>
+                        {% endif %}
+                    </div>
+
+                    <a href="{{ document.file.url }}" class="btn" download>Скачать</a>
                 </div>
-                <a href="#" class="btn">Скачать</a>
-            </div>
+            {% empty %}
+                <p class="empty-text">Документы пока не добавлены.</p>
+            {% endfor %}
         </div>
     </div>
 </section>
 
 <section class="section" id="club">
     <div class="container">
-        <h2>ССК “ПРОФИ”</h2>
-        <a href="#">Группа в ВК</a>
-        <div class="media-frame">Видео</div>
+        {% if club %}
+            <h2>{{ club.title }}</h2>
+
+            {% if club.description %}
+                <p class="section-description">{{ club.description|linebreaksbr }}</p>
+            {% endif %}
+
+            {% if club.vk_url %}
+                <a href="{{ club.vk_url }}" target="_blank" rel="noopener" class="section-link">
+                    Группа в ВК
+                </a>
+            {% endif %}
+
+            <div class="media-frame">
+                {% if club.video_file %}
+                    <video src="{{ club.video_file.url }}" controls></video>
+                {% elif club.video_url %}
+                    <a href="{{ club.video_url }}" target="_blank" rel="noopener">
+                        Открыть видео
+                    </a>
+                {% else %}
+                    Видео не добавлено
+                {% endif %}
+            </div>
+        {% else %}
+            <h2>ССК “ПРОФИ”</h2>
+            <p class="empty-text">Блок пока не заполнен.</p>
+        {% endif %}
     </div>
 </section>
 
 <section class="section" id="gto">
     <div class="container">
         <h2>Нормы ВСК ГТО</h2>
-        <p>Ступени</p>
+        <p class="section-description">Ступени</p>
 
         <div class="gto-scroll">
-            <a href="#" class="gto-card">1</a>
-            <a href="#" class="gto-card">2</a>
-            <a href="#" class="gto-card">3</a>
-            <a href="#" class="gto-card">4</a>
-            <a href="#" class="gto-card">5</a>
+            {% for stage in gto_stages %}
+                <a href="{{ stage.file.url }}" class="gto-card" download>
+                    <strong>{{ stage.number }}</strong>
+
+                    {% if stage.title %}
+                        <span>{{ stage.title }}</span>
+                    {% else %}
+                        <span>ступень</span>
+                    {% endif %}
+
+                    {% if stage.age_group %}
+                        <small>{{ stage.age_group }}</small>
+                    {% endif %}
+                </a>
+            {% empty %}
+                <p class="empty-text">Ступени ГТО пока не добавлены.</p>
+            {% endfor %}
         </div>
     </div>
 </section>
@@ -103,17 +218,44 @@
     <div class="container footer-grid">
         <div>
             <h2>Контактная информация</h2>
-            <a href="#">Я в ВКонтакте</a>
-            <a href="#">Я в Одноклассниках</a>
+
+            {% if contacts and contacts.vk_url %}
+                <a href="{{ contacts.vk_url }}" target="_blank" rel="noopener">
+                    Я в ВКонтакте
+                </a>
+            {% endif %}
+
+            {% if contacts and contacts.ok_url %}
+                <a href="{{ contacts.ok_url }}" target="_blank" rel="noopener">
+                    Я в Одноклассниках
+                </a>
+            {% endif %}
+
+            {% if contacts and contacts.extra_text %}
+                <p>{{ contacts.extra_text|linebreaksbr }}</p>
+            {% endif %}
         </div>
 
         <div>
-            <p>89063857003</p>
-            <p>Fizruk_1983@mail.ru</p>
+            {% if contacts and contacts.phone %}
+                <p>{{ contacts.phone }}</p>
+            {% endif %}
+
+            {% if contacts and contacts.email %}
+                <p>{{ contacts.email }}</p>
+            {% endif %}
         </div>
 
         <div>
-            <small>2025–2026 © Сайт преподавателя</small>
+            <small>
+                {% if site_settings %}
+                    {{ site_settings.start_year }}{% if current_year != site_settings.start_year %}–{{ current_year }}{% endif %}
+                    © {{ site_settings.footer_text }}
+                {% else %}
+                    2025{% if current_year != 2025 %}–{{ current_year }}{% endif %}
+                    © Сайт преподавателя
+                {% endif %}
+            </small>
         </div>
     </div>
 </footer>

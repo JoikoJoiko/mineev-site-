@@ -1,5 +1,37 @@
+from datetime import date
+
 from django.shortcuts import render
+
+from .models import (
+    ContactInfo,
+    GtoStage,
+    NewsPost,
+    ResourceDocument,
+    ScheduleFile,
+    SiteSettings,
+    SportClubBlock,
+    TeacherProfile,
+    WorkMediaItem,
+)
 
 
 def home(request):
-    return render(request, 'home.html')
+    site_settings = SiteSettings.objects.first()
+    teacher = TeacherProfile.objects.first()
+    club = SportClubBlock.objects.filter(is_active=True).first()
+    contacts = ContactInfo.objects.first()
+
+    context = {
+        'site_settings': site_settings,
+        'teacher': teacher,
+        'work_media': WorkMediaItem.objects.filter(is_active=True),
+        'news_posts': NewsPost.objects.filter(is_active=True)[:6],
+        'schedule_files': ScheduleFile.objects.filter(is_active=True),
+        'resource_documents': ResourceDocument.objects.filter(is_active=True),
+        'club': club,
+        'gto_stages': GtoStage.objects.filter(is_active=True),
+        'contacts': contacts,
+        'current_year': date.today().year,
+    }
+
+    return render(request, 'home.html', context)
