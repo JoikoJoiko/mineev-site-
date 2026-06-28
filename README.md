@@ -1,17 +1,15 @@
 # mineev-site
 
-Django-сайт преподавателя физической культуры.
+Django-сайт преподавателя физической культуры с админкой, материалами, PDF-просмотром ГТО и автоматическим импортом новостей из VK.
 
-## Быстрый запуск
+Репозиторий: https://github.com/JoikoJoiko/mineev-site-
 
-Клонировать проект:
+## Быстрый запуск локально
 
 ```bash
 git clone https://github.com/JoikoJoiko/mineev-site-.git
 cd mineev-site-
 ```
-
-Создать виртуальное окружение.
 
 Windows:
 
@@ -34,66 +32,201 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Создать файл `.env` в корне проекта:
+Создать `.env` в корне проекта:
 
 ```env
-SECRET_KEY=local-dev-secret-key
+SECRET_KEY=replace-me
 DEBUG=True
 ALLOWED_HOSTS=127.0.0.1,localhost
 ADMIN_ALLOWED_USERNAME=
+
+VK_SERVICE_TOKEN=
+VK_OWNER_ID=-188620067
+VK_API_VERSION=5.199
+VK_POSTS_COUNT=20
 ```
 
-Применить миграции:
+Применить миграции и создать администратора:
 
 ```bash
 python manage.py migrate
-```
-
-Создать администратора:
-
-```bash
 python manage.py createsuperuser
 ```
 
-Запустить проект:
+Запустить сайт:
 
 ```bash
 python manage.py runserver
 ```
 
-Сайт:
+Сайт: http://127.0.0.1:8000/
 
-```text
-http://127.0.0.1:8000/
+Админка: http://127.0.0.1:8000/admin/
+
+## Как работает контент
+
+- Основные разделы сайта редактируются в админке в порядке расположения на странице.
+- Фото преподавателя обрезается прямо в форме профиля.
+- Новости вручную не добавляются: они импортируются из VK.
+- ГТО открывается в интерактивном PDF-просмотрщике.
+- Расписание, ресурсы и ГТО автоматически сворачиваются, если элементов становится много.
+
+## VK-новости
+
+Используется сервисный ключ приложения VK, не пользовательский access token.
+
+Переменные окружения:
+
+```env
+VK_SERVICE_TOKEN=service-token
+VK_OWNER_ID=-188620067
+VK_API_VERSION=5.199
+VK_POSTS_COUNT=20
 ```
 
-Админка:
+Ручной запуск импорта:
 
-```text
-http://127.0.0.1:8000/admin/
+```bash
+python manage.py sync_vk_news
 ```
 
-## Полезные команды
+На сайте импорт пробует обновиться не чаще одного раза в час. Показываются только последние 5 новостей. Старые импортированные VK-новости удаляются, история не хранится.
 
-Проверка проекта:
+Логи VK API:
+
+```text
+logs/vk_news.log
+```
+
+Если VK вернул ошибку, сайт не падает. В лог пишутся `error_code` и `error_msg`.
+
+## Проверки
+
+```bash
+python manage.py check
+python manage.py test
+```
+
+## Экспорт сайта вместе с базой и файлами
+
+Проект использует SQLite. База `db.sqlite3` и папка `media/` не коммитятся в git, поэтому для переноса текущего наполненного сайта используйте отдельный архив.
+
+Создать архив:
+
+```bash
+python manage.py export_deploy_bundle
+```
+
+По умолчанию команда создаст файл вида:
+
+```text
+backups/deploy-bundle-YYYYmmdd-HHMMSS.zip
+```
+
+В архив входят:
+
+- `db.sqlite3`
+- вся папка `media/`
+
+В архив не входит `.env`, потому что там секреты и VK-токен.
+
+## Деплой на другой хостинг
+
+Общий цикл для VPS, виртуального хостинга с Python или аналогичной площадки:
+
+1. Подготовить сервер с Python 3.14+.
+2. Склонировать репозиторий:
+
+```bash
+git clone https://github.com/JoikoJoiko/mineev-site-.git
+cd mineev-site-
+```
+
+3. Создать виртуальное окружение и установить зависимости:
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+4. Создать production `.env`:
+
+```env
+SECRET_KEY=long-random-production-secret
+DEBUG=False
+ALLOWED_HOSTS=example.com,www.example.com
+ADMIN_ALLOWED_USERNAME=
+
+VK_SERVICE_TOKEN=service-token
+VK_OWNER_ID=-188620067
+VK_API_VERSION=5.199
+VK_POSTS_COUNT=20
+```
+
+5. Если переносится уже наполненный сайт, скопировать zip-архив из `export_deploy_bundle` на сервер и распаковать его в корень проекта:
+
+```bash
+unzip deploy-bundle-YYYYmmdd-HHMMSS.zip
+```
+
+После распаковки в корне должен появиться `db.sqlite3`, а пользовательские файлы должны лежать в `media/`.
+
+6. Применить миграции:
+
+```bash
+python manage.py migrate
+```
+
+7. Собрать статику:
+
+```bash
+python manage.py collectstatic
+```
+
+8. Проверить проект:
 
 ```bash
 python manage.py check
 ```
 
-Создать миграции после изменения моделей:
+9. Настроить запуск через Gunicorn/uWSGI/хостинг-панель. WSGI-модуль:
 
-```bash
-python manage.py makemigrations
-python manage.py migrate
+```text
+config.wsgi:application
 ```
 
-## Важно
+10. Настроить веб-сервер:
 
-В репозиторий не добавлять:
+- `/static/` должен отдавать папку `staticfiles/`
+- `/media/` должен отдавать папку `media/`
 
-* `venv/`
-* `.env`
-* `db.sqlite3`
-* `media/`
-* `staticfiles/`
+11. Проверить админку и импорт VK:
+
+```bash
+python manage.py sync_vk_news
+```
+
+## Обновление уже развернутого сайта
+
+```bash
+git pull
+source venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic
+python manage.py check
+```
+
+После этого перезапустить приложение на хостинге.
+
+## Что не коммитить
+
+- `.env`
+- `db.sqlite3`
+- `media/`
+- `staticfiles/`
+- `logs/`
+- `backups/`
+- `venv/`

@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.conf import settings
 from django.utils.safestring import mark_safe
 from django.utils.html import format_html
 
@@ -19,6 +20,26 @@ from .models import (
 admin.site.site_header = 'Управление сайтом преподавателя'
 admin.site.site_title = 'Админка сайта'
 admin.site.index_title = 'Разделы сайта сверху вниз'
+admin.site.index_template = 'admin/content_index.html'
+
+
+original_each_context = admin.site.each_context
+
+
+def content_each_context(request):
+    context = original_each_context(request)
+    context.update({
+        'github_repository_url': settings.GITHUB_REPOSITORY_URL,
+        'vk_owner_id': settings.VK_OWNER_ID,
+        'vk_api_version': settings.VK_API_VERSION,
+        'vk_posts_count': settings.VK_POSTS_COUNT,
+        'vk_news_limit': settings.VK_NEWS_LIMIT,
+        'vk_log_path': settings.LOG_DIR / 'vk_news.log',
+    })
+    return context
+
+
+admin.site.each_context = content_each_context
 
 
 ADMIN_MODEL_ORDER = {

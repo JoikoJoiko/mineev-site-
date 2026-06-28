@@ -20,6 +20,8 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+LOG_DIR = BASE_DIR / 'logs'
+LOG_DIR.mkdir(exist_ok=True)
 
 
 # Quick-start development settings - unsuitable for production
@@ -140,3 +142,35 @@ VK_API_VERSION = os.getenv('VK_API_VERSION', '5.199')
 VK_POSTS_COUNT = int(os.getenv('VK_POSTS_COUNT', '20'))
 VK_NEWS_LIMIT = 5
 VK_NEWS_SYNC_INTERVAL_SECONDS = 60 * 60
+
+GITHUB_REPOSITORY_URL = os.getenv('GITHUB_REPOSITORY_URL', 'https://github.com/JoikoJoiko/mineev-site-')
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '[{asctime}] {levelname} {name}: {message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'vk_news_file': {
+            'class': 'logging.FileHandler',
+            'filename': LOG_DIR / 'vk_news.log',
+            'formatter': 'verbose',
+            'encoding': 'utf-8',
+        },
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'verbose',
+        },
+    },
+    'loggers': {
+        'content.services.vk_news': {
+            'handlers': ['vk_news_file', 'console'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+    },
+}

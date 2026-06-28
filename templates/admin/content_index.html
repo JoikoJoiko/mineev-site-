@@ -1,0 +1,83 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<style>
+    .project-dashboard {
+        display: grid;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .project-dashboard__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+    }
+
+    .project-dashboard__card {
+        padding: 16px;
+        border: 1px solid var(--hairline-color);
+        border-radius: 8px;
+        background: var(--body-bg);
+    }
+
+    .project-dashboard__card h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+    }
+
+    .project-dashboard__card ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .project-dashboard__card li {
+        margin: 6px 0;
+    }
+
+    .project-dashboard__code {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: var(--darkened-bg);
+        font-family: var(--font-family-monospace);
+    }
+</style>
+
+<div class="project-dashboard">
+    <div class="project-dashboard__grid">
+        <section class="project-dashboard__card">
+            <h2>Как работать с сайтом</h2>
+            <ul>
+                <li>Заполняйте разделы сверху вниз: сначала главный экран, затем работа, новости, расписание, ресурсы, клуб, ГТО и контакты.</li>
+                <li>Фото преподавателя обрезается прямо в форме профиля, чтобы полностью заполнять блок на главной странице.</li>
+                <li>Расписание, ресурсы и ГТО на сайте сворачиваются автоматически, если файлов становится много.</li>
+                <li>Новости вручную не добавляются: они приходят из VK.</li>
+            </ul>
+        </section>
+
+        <section class="project-dashboard__card">
+            <h2>VK API и логи</h2>
+            <ul>
+                <li>Импорт запускается командой <span class="project-dashboard__code">python manage.py sync_vk_news</span>.</li>
+                <li>На сайте импорт пробует обновиться не чаще одного раза в час.</li>
+                <li>Показываются последние {{ vk_news_limit }} новостей, история не хранится.</li>
+                <li>owner_id: <span class="project-dashboard__code">{{ vk_owner_id }}</span>, API: <span class="project-dashboard__code">{{ vk_api_version }}</span>, count: <span class="project-dashboard__code">{{ vk_posts_count }}</span>.</li>
+                <li>Ошибки VK API пишутся в <span class="project-dashboard__code">{{ vk_log_path }}</span>.</li>
+            </ul>
+        </section>
+
+        <section class="project-dashboard__card">
+            <h2>Для разработчика</h2>
+            <ul>
+                <li><a href="{{ github_repository_url }}" target="_blank" rel="noopener">Репозиторий на GitHub</a></li>
+                <li>Секреты хранятся только в <span class="project-dashboard__code">.env</span>.</li>
+                <li>База SQLite, media-файлы и логи не коммитятся.</li>
+                <li>Перед деплоем проверьте <span class="project-dashboard__code">python manage.py check</span>.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+{{ block.super }}
+{% endblock %}
