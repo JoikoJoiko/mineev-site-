@@ -34,7 +34,7 @@ def content_each_context(request):
         'vk_api_version': settings.VK_API_VERSION,
         'vk_posts_count': settings.VK_POSTS_COUNT,
         'vk_news_limit': settings.VK_NEWS_LIMIT,
-        'vk_log_path': settings.LOG_DIR / 'vk_news.log',
+        'vk_log_path': 'logs/vk_news.log',
     })
     return context
 
