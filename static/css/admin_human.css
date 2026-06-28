@@ -1,0 +1,127 @@
+.admin-preview {
+    width: 120px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #d9d9d9);
+    background: #f6f7f8;
+}
+
+.admin-preview--hero {
+    width: 138px;
+    height: 180px;
+}
+
+.admin-help-card {
+    max-width: 520px;
+    display: grid;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid #d6e4ff;
+    border-radius: 8px;
+    background: #f4f8ff;
+    color: #1f2937;
+}
+
+.admin-help-card span {
+    color: #4b5563;
+}
+
+.hero-cropper {
+    max-width: 760px;
+    display: grid;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 16px;
+    border: 1px solid #d6e4ff;
+    border-radius: 10px;
+    background: #f8fbff;
+}
+
+.hero-cropper[hidden] {
+    display: none;
+}
+
+.hero-cropper__title {
+    margin: 0;
+    font-weight: 700;
+    color: #111827;
+}
+
+.hero-cropper__layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 344px) minmax(220px, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.hero-cropper__frame {
+    width: min(100%, 344px);
+    aspect-ratio: 43 / 56;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #111827;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85), 0 16px 34px rgba(31, 41, 55, 0.16);
+    cursor: grab;
+    touch-action: none;
+}
+
+.hero-cropper__frame:active {
+    cursor: grabbing;
+}
+
+.hero-cropper__canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hero-cropper__guide {
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.hero-cropper__controls {
+    display: grid;
+    gap: 12px;
+}
+
+.hero-cropper__label {
+    display: grid;
+    gap: 6px;
+    font-weight: 700;
+}
+
+.hero-cropper__range {
+    width: 100%;
+}
+
+.hero-cropper__text {
+    margin: 0;
+    color: #4b5563;
+    line-height: 1.45;
+}
+
+.hero-cropper__button {
+    width: fit-content;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1d4ed8;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.hero-cropper__button:hover {
+    background: #eff6ff;
+}
+
+@media (max-width: 760px) {
+    .hero-cropper__layout {
+        grid-template-columns: 1fr;
+    }
+}

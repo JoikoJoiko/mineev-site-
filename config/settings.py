@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'content',
+    'content.apps.ContentConfig',
 ]
 
 MIDDLEWARE = [
@@ -131,3 +131,12 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 ADMIN_ALLOWED_USERNAME = os.getenv('ADMIN_ALLOWED_USERNAME', '')
+
+X_FRAME_OPTIONS = 'SAMEORIGIN'
+
+VK_SERVICE_TOKEN = os.getenv('VK_SERVICE_TOKEN', '')
+VK_OWNER_ID = int(os.getenv('VK_OWNER_ID', '-188620067'))
+VK_API_VERSION = os.getenv('VK_API_VERSION', '5.199')
+VK_POSTS_COUNT = int(os.getenv('VK_POSTS_COUNT', '20'))
+VK_NEWS_LIMIT = 5
+VK_NEWS_SYNC_INTERVAL_SECONDS = 60 * 60

@@ -13,9 +13,12 @@ from .models import (
     TeacherProfile,
     WorkMediaItem,
 )
+from .services.vk_news import sync_vk_news_if_needed
 
 
 def home(request):
+    sync_vk_news_if_needed()
+
     site_settings = SiteSettings.objects.first()
     teacher = TeacherProfile.objects.first()
     club = SportClubBlock.objects.filter(is_active=True).first()
@@ -26,7 +29,7 @@ def home(request):
         'site_settings': site_settings,
         'teacher': teacher,
         'work_media': WorkMediaItem.objects.filter(is_active=True),
-        'news_posts': NewsPost.objects.filter(is_active=True)[:6],
+        'news_posts': NewsPost.objects.filter(is_active=True).exclude(vk_post_id='')[:5],
         'schedule_files': ScheduleFile.objects.filter(is_active=True),
         'resource_documents': ResourceDocument.objects.filter(is_active=True),
         'club': club,

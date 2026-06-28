@@ -152,6 +152,7 @@ class NewsPost(ActiveOrderedModel):
     title = models.CharField('Заголовок', max_length=255)
     text = models.TextField('Текст новости')
     published_at = models.DateTimeField('Дата публикации', default=timezone.now)
+    attachments = models.JSONField('Вложения VK', default=list, blank=True)
 
     image = models.ImageField(
         'Изображение',

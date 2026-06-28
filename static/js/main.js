@@ -32,3 +32,180 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
         showSlide(currentIndex + 1);
     });
 });
+
+document.querySelectorAll('[data-collapsible]').forEach((list) => {
+    const items = Array.from(list.querySelectorAll('[data-collapsible-item]'));
+    const collapsedCount = Number(list.dataset.collapsedCount || 4);
+    const toggle = list.parentElement?.querySelector('[data-collapsible-toggle]');
+
+    if (!toggle || items.length <= collapsedCount) {
+        return;
+    }
+
+    let isExpanded = false;
+
+    const updateList = () => {
+        items.forEach((item, index) => {
+            item.hidden = !isExpanded && index >= collapsedCount;
+        });
+
+        toggle.textContent = isExpanded ? 'Свернуть' : 'Показать все';
+    };
+
+    toggle.addEventListener('click', () => {
+        isExpanded = !isExpanded;
+        updateList();
+    });
+
+    updateList();
+});
+
+const newsModal = document.querySelector('[data-news-modal]');
+const newsContent = newsModal?.querySelector('[data-news-content]');
+
+const closeNewsModal = () => {
+    if (!newsModal || !newsContent) {
+        return;
+    }
+
+    newsModal.hidden = true;
+    newsContent.innerHTML = '';
+};
+
+document.querySelectorAll('[data-news-open]').forEach((card) => {
+    const openNews = () => {
+        const content = card.querySelector('.news-full-content');
+
+        if (!newsModal || !newsContent || !content) {
+            return;
+        }
+
+        newsContent.innerHTML = content.innerHTML;
+        newsModal.hidden = false;
+    };
+
+    card.addEventListener('click', openNews);
+    card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openNews();
+        }
+    });
+});
+
+document.querySelectorAll('[data-news-close]').forEach((button) => {
+    button.addEventListener('click', closeNewsModal);
+});
+
+newsModal?.addEventListener('click', (event) => {
+    if (event.target === newsModal) {
+        closeNewsModal();
+    }
+});
+
+const pdfViewer = document.querySelector('[data-pdf-viewer]');
+const pdfFrame = pdfViewer?.querySelector('[data-pdf-frame]');
+const pdfTitle = pdfViewer?.querySelector('[data-pdf-title]');
+const pdfNewTab = pdfViewer?.querySelector('[data-pdf-new-tab]');
+const pdfDownload = pdfViewer?.querySelector('[data-pdf-download]');
+const pdfCounter = pdfViewer?.querySelector('[data-pdf-counter]');
+const pdfPrev = pdfViewer?.querySelector('[data-pdf-prev]');
+const pdfNext = pdfViewer?.querySelector('[data-pdf-next]');
+const pdfLinks = Array.from(document.querySelectorAll('[data-pdf-open]'));
+let currentPdfIndex = 0;
+
+const getPdfFrameSrc = (pdfSrc) => {
+    const url = new URL(pdfSrc, window.location.href);
+    url.searchParams.set('viewer_ts', Date.now().toString());
+    return url.href;
+};
+
+const openPdfByIndex = (index) => {
+    if (!pdfViewer || !pdfFrame || !pdfLinks.length) {
+        return;
+    }
+
+    currentPdfIndex = (index + pdfLinks.length) % pdfLinks.length;
+    const link = pdfLinks[currentPdfIndex];
+    const pdfSrc = link.dataset.pdfSrc || link.href;
+    const title = link.dataset.pdfTitle || 'Нормы ВСК ГТО';
+
+    pdfFrame.src = getPdfFrameSrc(pdfSrc);
+
+    if (pdfTitle) {
+        pdfTitle.textContent = title;
+    }
+
+    if (pdfNewTab) {
+        pdfNewTab.href = pdfSrc;
+    }
+
+    if (pdfDownload) {
+        pdfDownload.href = pdfSrc;
+    }
+
+    if (pdfCounter) {
+        pdfCounter.textContent = `${currentPdfIndex + 1} / ${pdfLinks.length}`;
+    }
+
+    pdfViewer.hidden = false;
+};
+
+const closePdfViewer = () => {
+    if (!pdfViewer) {
+        return;
+    }
+
+    pdfViewer.hidden = true;
+
+    if (pdfFrame) {
+        pdfFrame.src = 'about:blank';
+    }
+};
+
+pdfLinks.forEach((link, index) => {
+    link.addEventListener('click', (event) => {
+        if (!pdfViewer || !pdfFrame) {
+            return;
+        }
+
+        event.preventDefault();
+        openPdfByIndex(index);
+    });
+});
+
+pdfPrev?.addEventListener('click', () => {
+    openPdfByIndex(currentPdfIndex - 1);
+});
+
+pdfNext?.addEventListener('click', () => {
+    openPdfByIndex(currentPdfIndex + 1);
+});
+
+document.querySelectorAll('[data-pdf-close]').forEach((button) => {
+    button.addEventListener('click', closePdfViewer);
+});
+
+pdfViewer?.addEventListener('click', (event) => {
+    if (event.target === pdfViewer) {
+        closePdfViewer();
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && newsModal && !newsModal.hidden) {
+        closeNewsModal();
+    }
+
+    if (event.key === 'Escape' && pdfViewer && !pdfViewer.hidden) {
+        closePdfViewer();
+    }
+
+    if (event.key === 'ArrowLeft' && pdfViewer && !pdfViewer.hidden) {
+        openPdfByIndex(currentPdfIndex - 1);
+    }
+
+    if (event.key === 'ArrowRight' && pdfViewer && !pdfViewer.hidden) {
+        openPdfByIndex(currentPdfIndex + 1);
+    }
+});

@@ -85,17 +85,11 @@
 
         <div class="cards-list">
             {% for post in news_posts %}
-                <article class="news-card">
+                <article class="news-card" data-news-open tabindex="0" role="button">
                     <div>
                         <small>{{ post.published_at|date:"d.m.Y" }}</small>
                         <h3>{{ post.title }}</h3>
                         <p>{{ post.text|truncatechars:120 }}</p>
-
-                        {% if post.source_url %}
-                            <a href="{{ post.source_url }}" target="_blank" rel="noopener">
-                                Читать полностью
-                            </a>
-                        {% endif %}
                     </div>
 
                     <div class="card-image">
@@ -103,6 +97,32 @@
                             <img src="{{ post.image.url }}" alt="{{ post.title }}">
                         {% else %}
                             Фото
+                        {% endif %}
+                    </div>
+
+                    <div class="news-full-content" hidden>
+                        <small>{{ post.published_at|date:"d.m.Y H:i" }}</small>
+                        <h3>{{ post.title }}</h3>
+                        <p>{{ post.text|linebreaksbr }}</p>
+
+                        {% if post.attachments %}
+                            <div class="news-attachments">
+                                {% for attachment in post.attachments %}
+                                    {% if attachment.type == 'photo' and attachment.url %}
+                                        <img src="{{ attachment.url }}" alt="">
+                                    {% elif attachment.url %}
+                                        <a href="{{ attachment.url }}" target="_blank" rel="noopener">
+                                            {% if attachment.title %}{{ attachment.title }}{% else %}Открыть вложение{% endif %}
+                                        </a>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        {% if post.source_url %}
+                            <a href="{{ post.source_url }}" target="_blank" rel="noopener" class="news-source-link">
+                                Открыть оригинальный пост VK
+                            </a>
                         {% endif %}
                     </div>
                 </article>
@@ -113,13 +133,20 @@
     </div>
 </section>
 
+<div class="news-modal" data-news-modal hidden>
+    <div class="news-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+        <button type="button" class="news-modal__close" data-news-close aria-label="Закрыть новость">×</button>
+        <div class="news-modal__content" data-news-content id="news-modal-title"></div>
+    </div>
+</div>
+
 <section class="section" id="schedule">
     <div class="container">
         <h2>Расписание занятий</h2>
 
-        <div class="file-icons">
+        <div class="file-icons collapsible-list" data-collapsible data-collapsed-count="4">
             {% for item in schedule_files %}
-                <a href="{{ item.file.url }}" class="file-icon" download>
+                <a href="{{ item.file.url }}" class="file-icon" download data-collapsible-item>
                     <span class="file-icon__paper">
                         <span class="file-icon__fold"></span>
 
@@ -144,6 +171,11 @@
                 <p class="empty-text">Файлы расписания пока не добавлены.</p>
             {% endfor %}
         </div>
+        {% if schedule_files|length > 4 %}
+            <button type="button" class="show-more-btn" data-collapsible-toggle>
+                Показать все
+            </button>
+        {% endif %}
     </div>
 </section>
 
@@ -151,9 +183,9 @@
     <div class="container">
         <h2>Ресурсы и документы</h2>
 
-        <div class="documents-list">
+        <div class="documents-list collapsible-list" data-collapsible data-collapsed-count="4">
             {% for document in resource_documents %}
-                <div class="document-row">
+                <div class="document-row" data-collapsible-item>
                     <div>
                         <small>{{ document.uploaded_at|date:"d.m.Y" }}</small>
                         <h3>{{ document.title }}</h3>
@@ -169,6 +201,11 @@
                 <p class="empty-text">Документы пока не добавлены.</p>
             {% endfor %}
         </div>
+        {% if resource_documents|length > 4 %}
+            <button type="button" class="show-more-btn" data-collapsible-toggle>
+                Показать все
+            </button>
+        {% endif %}
     </div>
 </section>
 
@@ -209,11 +246,17 @@
 <section class="section" id="gto">
     <div class="container">
         <h2>Нормы ВСК ГТО</h2>
-        <p class="section-description">Ступени</p>
 
-        <div class="gto-scroll">
+        <div class="gto-grid collapsible-list" data-collapsible data-collapsed-count="8">
             {% for stage in gto_stages %}
-                <a href="{{ stage.file.url }}" class="gto-card" download>
+                <a
+                    href="{{ stage.file.url }}"
+                    class="gto-card"
+                    data-pdf-open
+                    data-pdf-src="{{ stage.file.url }}"
+                    data-pdf-title="{% if stage.title %}{{ stage.title }}{% else %}{{ stage.number }} ступень{% endif %}"
+                    data-collapsible-item
+                >
                     <strong>{{ stage.number }}</strong>
 
                     {% if stage.title %}
@@ -222,16 +265,50 @@
                         <span>ступень</span>
                     {% endif %}
 
-                    {% if stage.age_group %}
-                        <small>{{ stage.age_group }}</small>
-                    {% endif %}
+                    <small>Смотреть нормативы</small>
                 </a>
             {% empty %}
                 <p class="empty-text">Ступени ГТО пока не добавлены.</p>
             {% endfor %}
         </div>
+        {% if gto_stages|length > 8 %}
+            <button type="button" class="show-more-btn" data-collapsible-toggle>
+                Показать все
+            </button>
+        {% endif %}
     </div>
 </section>
+
+<div class="pdf-viewer" data-pdf-viewer hidden>
+    <div class="pdf-viewer__dialog" role="dialog" aria-modal="true" aria-labelledby="pdf-viewer-title">
+        <div class="pdf-viewer__header">
+            <h3 id="pdf-viewer-title" data-pdf-title>Нормы ВСК ГТО</h3>
+
+            <div class="pdf-viewer__actions">
+                <div class="pdf-viewer__nav">
+                    <button type="button" class="pdf-viewer__arrow" data-pdf-prev aria-label="Предыдущий документ">
+                        ‹
+                    </button>
+                    <span class="pdf-viewer__counter" data-pdf-counter></span>
+                    <button type="button" class="pdf-viewer__arrow" data-pdf-next aria-label="Следующий документ">
+                        ›
+                    </button>
+                </div>
+                <a href="#" class="pdf-viewer__link" target="_blank" rel="noopener" data-pdf-new-tab>
+                    Открыть отдельно
+                </a>
+                <a href="#" class="pdf-viewer__link" download data-pdf-download>
+                    Скачать
+                </a>
+                <button type="button" class="pdf-viewer__close" data-pdf-close aria-label="Закрыть просмотр PDF">
+                    ×
+                </button>
+            </div>
+        </div>
+
+        <iframe class="pdf-viewer__frame" title="Просмотр PDF с нормативами ГТО" data-pdf-frame></iframe>
+    </div>
+</div>
 
 <footer class="site-footer" id="contacts">
     <div class="container footer-grid">
