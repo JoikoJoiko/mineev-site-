@@ -1,0 +1,357 @@
+[
+{
+  "model": "content.teacherprofile",
+  "pk": 1,
+  "fields": {
+    "full_name": "Минеев Александр Иванович",
+    "position": "Преподователь физической культуры",
+    "photo": "teacher/photo_2025-04-15_12-55-31_7eLrNbU.jpg",
+    "description": "1983 года рождения.\r\nПреподаватель физической культуры первой категории.\r\nВ 2000 году закончил Чувашский государственный\r\nпедагогический университет им. И. Я. Яковлева\r\nпо специальности физическая культура."
+  }
+},
+{
+  "model": "content.workmediaitem",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "sort": 1,
+    "title": "Группа АМ-5-21",
+    "description": "",
+    "media_type": "video_file",
+    "image": "",
+    "video_file": "work/videos/группа_АМ-5-21.mp4",
+    "video_url": ""
+  }
+},
+{
+  "model": "content.workmediaitem",
+  "pk": 4,
+  "fields": {
+    "is_active": true,
+    "sort": 2,
+    "title": "Новогоднее поздравление группы АМ-5-21",
+    "description": "",
+    "media_type": "video_file",
+    "image": "",
+    "video_file": "work/videos/Новогоднее_поздравление_АМ-5-21.mp4",
+    "video_url": ""
+  }
+},
+{
+  "model": "content.workmediaitem",
+  "pk": 5,
+  "fields": {
+    "is_active": true,
+    "sort": 3,
+    "title": "Группа МТ-1-21",
+    "description": "",
+    "media_type": "video_file",
+    "image": "",
+    "video_file": "work/videos/группа_МТ-1-21.mp4",
+    "video_url": ""
+  }
+},
+{
+  "model": "content.workmediaitem",
+  "pk": 6,
+  "fields": {
+    "is_active": true,
+    "sort": 4,
+    "title": "Новогоднее поздравление группы МТ-1-21",
+    "description": "",
+    "media_type": "video_file",
+    "image": "",
+    "video_file": "work/videos/Новогоднее_поздравление_группа_МТ_1_21.mp4",
+    "video_url": ""
+  }
+},
+{
+  "model": "content.sportclubblock",
+  "pk": 1,
+  "fields": {
+    "certificate": "club/certificates/photo_2025-02-17_19-39-51.jpg",
+    "title": "ССК “ПРОФИ”",
+    "description": "",
+    "vk_url": "",
+    "video_file": "work/videos/Творческая_самопрезентация_Минеев_А_И__VtfgQKV.mp4",
+    "video_url": "",
+    "is_active": true
+  }
+},
+{
+  "model": "content.schedulefile",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "sort": 1,
+    "title": "Спортивные секции, 1-й семестр 2024/2025",
+    "description": "",
+    "file": "schedule/Расписание_спортивных_секций_2024_2025_учебный_год_1_семестр_.doc",
+    "uploaded_at": "2026-12-14T06:05:46.854Z"
+  }
+},
+{
+  "model": "content.schedulefile",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "sort": 2,
+    "title": "Спортивные секции, 2-й семестр 2024/2025",
+    "description": "",
+    "file": "schedule/Расписание_спортивных_секций_2024_2025_учебный_год_2_семестр_.doc",
+    "uploaded_at": "2026-12-14T06:05:46.864Z"
+  }
+},
+{
+  "model": "content.resourcedocument",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "sort": 1,
+    "title": "План воспитательного мероприятия",
+    "description": "",
+    "file": "documents/План_восп_мероприятия_Минеев_АИ.docx",
+    "uploaded_at": "2026-12-14T06:05:46.874Z"
+  }
+},
+{
+  "model": "content.resourcedocument",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "sort": 2,
+    "title": "План-конспект урока по волейболу",
+    "description": "",
+    "file": "documents/план_конспект_урока_волейболу.doc",
+    "uploaded_at": "2026-12-14T06:05:46.885Z"
+  }
+},
+{
+  "model": "content.resourcedocument",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "sort": 3,
+    "title": "Методическое пособие А. И. Минеева",
+    "description": "",
+    "file": "documents/Метод_пособие_Минеев_ЧПК_.pdf",
+    "uploaded_at": "2026-12-14T06:05:46.894Z"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "sort": 1,
+    "number": 1,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_1.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "sort": 2,
+    "number": 2,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_2.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "sort": 3,
+    "number": 3,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_3.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 4,
+  "fields": {
+    "is_active": true,
+    "sort": 4,
+    "number": 4,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_4.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 5,
+  "fields": {
+    "is_active": true,
+    "sort": 5,
+    "number": 5,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_5.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 6,
+  "fields": {
+    "is_active": true,
+    "sort": 6,
+    "number": 6,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_6.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 7,
+  "fields": {
+    "is_active": true,
+    "sort": 7,
+    "number": 7,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_7.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 8,
+  "fields": {
+    "is_active": true,
+    "sort": 8,
+    "number": 8,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_8.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 9,
+  "fields": {
+    "is_active": true,
+    "sort": 9,
+    "number": 9,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_9.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 10,
+  "fields": {
+    "is_active": true,
+    "sort": 10,
+    "number": 10,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_10.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 11,
+  "fields": {
+    "is_active": true,
+    "sort": 11,
+    "number": 11,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_11.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 12,
+  "fields": {
+    "is_active": true,
+    "sort": 12,
+    "number": 12,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_12.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 13,
+  "fields": {
+    "is_active": true,
+    "sort": 13,
+    "number": 13,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_13.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 14,
+  "fields": {
+    "is_active": true,
+    "sort": 14,
+    "number": 14,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_14.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 15,
+  "fields": {
+    "is_active": true,
+    "sort": 15,
+    "number": 15,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_15.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 16,
+  "fields": {
+    "is_active": true,
+    "sort": 16,
+    "number": 16,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_16.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 17,
+  "fields": {
+    "is_active": true,
+    "sort": 17,
+    "number": 17,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_17.pdf"
+  }
+},
+{
+  "model": "content.gtostage",
+  "pk": 18,
+  "fields": {
+    "is_active": true,
+    "sort": 18,
+    "number": 18,
+    "title": "",
+    "age_group": "",
+    "file": "gto/Нормативы_ГТО_ступень_18.pdf"
+  }
+}
+]

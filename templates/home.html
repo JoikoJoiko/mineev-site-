@@ -45,7 +45,7 @@
 
         {% if work_media %}
             <div class="media-slider" data-slider="work">
-                <button type="button" class="slider-btn" data-slider-prev>‹</button>
+                <button type="button" class="slider-btn" data-slider-prev aria-label="Предыдущий материал">‹</button>
 
                 <div class="media-frame">
                     {% for item in work_media %}
@@ -53,7 +53,7 @@
                             {% if item.media_type == 'image' and item.image %}
                                 <img src="{{ item.image.url }}" alt="{{ item.title }}">
                             {% elif item.media_type == 'video_file' and item.video_file %}
-                                <video src="{{ item.video_file.url }}" controls></video>
+                                <video src="{{ item.video_file.url }}" controls preload="metadata" playsinline></video>
                             {% elif item.media_type == 'video_url' and item.video_url %}
                                 <a href="{{ item.video_url }}" target="_blank" rel="noopener">
                                     Открыть видео
@@ -71,7 +71,7 @@
                     {% endfor %}
                 </div>
 
-                <button type="button" class="slider-btn" data-slider-next>›</button>
+                <button type="button" class="slider-btn" data-slider-next aria-label="Следующий материал">›</button>
             </div>
         {% else %}
             <p class="empty-text">Материалы пока не добавлены.</p>
@@ -225,9 +225,14 @@
     </a>
 {% endif %}
 
+            {% if club.certificate %}
+                <a class="club-certificate" href="{{ club.certificate.url }}" target="_blank" rel="noopener">
+                    <img src="{{ club.certificate.url }}" alt="Свидетельство о регистрации {{ club.title }}" loading="lazy">
+                </a>
+            {% endif %}
             <div class="media-frame">
                 {% if club.video_file %}
-                    <video src="{{ club.video_file.url }}" controls></video>
+                    <video src="{{ club.video_file.url }}" controls preload="metadata" playsinline></video>
                 {% elif club.video_url %}
                     <a href="{{ club.video_url }}" target="_blank" rel="noopener">
                         Открыть видео

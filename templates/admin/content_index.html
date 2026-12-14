@@ -1,83 +1,54 @@
 {% extends "admin/index.html" %}
-
+{% load static %}
+{% block coltype %}colM{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
 {% block content %}
-<style>
-    .project-dashboard {
-        display: grid;
-        gap: 16px;
-        margin-bottom: 24px;
-    }
-
-    .project-dashboard__grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 14px;
-    }
-
-    .project-dashboard__card {
-        padding: 16px;
-        border: 1px solid var(--hairline-color);
-        border-radius: 8px;
-        background: var(--body-bg);
-    }
-
-    .project-dashboard__card h2 {
-        margin: 0 0 10px;
-        font-size: 16px;
-    }
-
-    .project-dashboard__card ul {
-        margin: 0;
-        padding-left: 18px;
-    }
-
-    .project-dashboard__card li {
-        margin: 6px 0;
-    }
-
-    .project-dashboard__code {
-        display: inline-block;
-        padding: 2px 6px;
-        border-radius: 6px;
-        background: var(--darkened-bg);
-        font-family: var(--font-family-monospace);
-    }
-</style>
-
-<div class="project-dashboard">
-    <div class="project-dashboard__grid">
-        <section class="project-dashboard__card">
-            <h2>Как работать с сайтом</h2>
-            <ul>
-                <li>Заполняйте разделы сверху вниз: сначала главный экран, затем работа, новости, расписание, ресурсы, клуб, ГТО и контакты.</li>
-                <li>Фото преподавателя обрезается прямо в форме профиля, чтобы полностью заполнять блок на главной странице.</li>
-                <li>Расписание, ресурсы и ГТО на сайте сворачиваются автоматически, если файлов становится много.</li>
-                <li>Новости вручную не добавляются: они приходят из VK.</li>
-            </ul>
-        </section>
-
-        <section class="project-dashboard__card">
-            <h2>VK API и логи</h2>
-            <ul>
-                <li>Импорт запускается командой <span class="project-dashboard__code">python manage.py sync_vk_news</span>.</li>
-                <li>На сайте импорт пробует обновиться не чаще одного раза в час.</li>
-                <li>Показываются последние {{ vk_news_limit }} новостей, история не хранится.</li>
-                <li>owner_id: <span class="project-dashboard__code">{{ vk_owner_id }}</span>, API: <span class="project-dashboard__code">{{ vk_api_version }}</span>, count: <span class="project-dashboard__code">{{ vk_posts_count }}</span>.</li>
-                <li>Ошибки VK API пишутся в <span class="project-dashboard__code">{{ vk_log_path }}</span>.</li>
-            </ul>
-        </section>
-
-        <section class="project-dashboard__card">
-            <h2>Для разработчика</h2>
-            <ul>
-                <li><a href="{{ github_repository_url }}" target="_blank" rel="noopener">Репозиторий на GitHub</a></li>
-                <li>Секреты хранятся только в <span class="project-dashboard__code">.env</span>.</li>
-                <li>База SQLite, media-файлы и логи не коммитятся.</li>
-                <li>Перед деплоем проверьте <span class="project-dashboard__code">python manage.py check</span>.</li>
-            </ul>
-        </section>
-    </div>
+<div class="desk">
+<aside>
+<h2>Как обновить сайт</h2>
+<p>Выберите раздел. Чтобы заменить файл, откройте его по названию. Чтобы добавить ещё один, нажмите «Добавить».</p>
+<details open>
+<summary>1. Добавить расписание</summary>
+<p>Введите название с номером семестра. Описание можно пропустить. Выберите файл до 20 МБ.</p>
+<a href="{% static 'guide/file.png' %}" target="_blank" rel="noopener"><img src="{% static 'guide/file.png' %}" alt="Увеличить снимок формы расписания"></a>
+</details>
+<details>
+<summary>2. Опубликовать или скрыть</summary>
+<p>Оставьте галочку «Показывать на сайте». Чтобы временно убрать материал, снимите её. Для расписания и документов меньшее число в поле «Порядок» ставит файл выше.</p>
+<img src="{% static 'guide/order.png' %}" alt="Видимость и порядок файлов">
+</details>
+<details>
+<summary>3. Сохранить и проверить</summary>
+<p>Нажмите «Сохранить» внизу формы. Затем откройте сайт и проверьте, что файл скачивается.</p>
+<img src="{% static 'guide/save.png' %}" alt="Кнопки сохранения">
+</details>
+<details><summary>Фото, видео и новости</summary>
+<p>В профиле выберите фото до 5 МБ, подвиньте его в рамке и настройте масштаб. Сохраните изменения.</p>
+<p>В разделе «О моей работе» выберите тип материала и заполните соответствующее поле. Видео до 100 МБ можно загрузить файлом, для больших роликов укажите ссылку.</p>
+<p>Для клуба загрузите свидетельство и видео. Для ГТО укажите номер и PDF. Новости приходят из ВКонтакте автоматически.</p></details>
+<a href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+</aside>
+<div>
+{% for app in app_list %}{% if app.app_label == 'content' %}
+{% for row in app.models %}
+<div class="entry">
+<div><a href="{{ row.direct|default:row.admin_url|default:row.add_url }}">{{ row.name }}</a><small>{{ row.hint }}</small></div>
+{% if row.add_url %}<a class="action" href="{{ row.add_url }}">Добавить</a>
+{% elif row.direct %}<a class="action" href="{{ row.direct }}">{% if row.perms.change %}Изменить{% else %}Открыть{% endif %}</a>
+{% endif %}
 </div>
-
-{{ block.super }}
+{% endfor %}
+{% else %}
+<details><summary>{{ app.name }}</summary>{% for row in app.models %}<p><a href="{{ row.admin_url|default:row.add_url }}">{{ row.name }}</a></p>{% endfor %}</details>
+{% endif %}{% endfor %}
+<details><summary>Для разработчика</summary>
+<p><a href="{{ github_repository_url }}" target="_blank" rel="noopener">Проект на GitHub ↗</a> · <a href="{{ github_repository_url }}/tree/main/deploy">Материалы сайта</a></p>
+<p>VK wall.get · {{ vk_owner_id }} · v{{ vk_api_version }} · запрос {{ vk_posts_count }}, показ {{ vk_news_limit }}. Проверка при посещении главной после часа, повтор после ошибки через 5 минут.</p>
+<p><code>python manage.py sync_vk_news</code><br>Лог от корня проекта: <code>{{ vk_log_path }}</code></p>
+</details>
+</div>
+</div>
 {% endblock %}

@@ -19,6 +19,7 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
     let currentIndex = 0;
 
     const showSlide = (index) => {
+        slides[currentIndex].querySelector('video')?.pause();
         slides[currentIndex].classList.remove('is-active');
         currentIndex = (index + slides.length) % slides.length;
         slides[currentIndex].classList.add('is-active');

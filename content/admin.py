@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.conf import settings
+from django.urls import reverse
 from django.utils.safestring import mark_safe
 from django.utils.html import format_html
 
@@ -19,7 +20,7 @@ from .models import (
 
 admin.site.site_header = 'Управление сайтом преподавателя'
 admin.site.site_title = 'Админка сайта'
-admin.site.index_title = 'Разделы сайта сверху вниз'
+admin.site.index_title = 'Разделы сайта'
 admin.site.index_template = 'admin/content_index.html'
 
 
@@ -42,16 +43,16 @@ def content_each_context(request):
 admin.site.each_context = content_each_context
 
 
-ADMIN_MODEL_ORDER = {
-    'SiteSettings': 10,
-    'TeacherProfile': 20,
-    'WorkMediaItem': 30,
-    'NewsPost': 40,
-    'ScheduleFile': 50,
-    'ResourceDocument': 60,
-    'SportClubBlock': 70,
-    'GtoStage': 80,
-    'ContactInfo': 90,
+SECTIONS = {
+    SiteSettings: 'Название сайта, шапка и подпись внизу',
+    TeacherProfile: 'Имя, фотография и рассказ о себе',
+    WorkMediaItem: 'Фотографии и видео для слайдера',
+    NewsPost: 'Последние публикации из ВКонтакте',
+    ScheduleFile: 'Файлы для скачивания по семестрам',
+    ResourceDocument: 'Пособия, планы и конспекты',
+    SportClubBlock: 'Свидетельство, видео и группа клуба',
+    GtoStage: 'Нормативы в PDF по номерам ступеней',
+    ContactInfo: 'Телефон, почта и социальные сети',
 }
 
 
@@ -60,7 +61,15 @@ def ordered_app_list(request, app_label=None):
 
     for app in app_list:
         if app['app_label'] == 'content':
-            app['models'].sort(key=lambda model: ADMIN_MODEL_ORDER.get(model['object_name'], 999))
+            order = list(SECTIONS)
+            app['models'].sort(key=lambda row: order.index(row['model']) if row['model'] in order else len(order))
+            for row in app['models']:
+                model = row['model']
+                row['hint'] = SECTIONS.get(model, '')
+                if model in (SiteSettings, TeacherProfile, SportClubBlock, ContactInfo):
+                    obj = model.objects.only('pk').first()
+                    if obj and row['admin_url']:
+                        row['direct'] = reverse(f'admin:content_{model._meta.model_name}_change', args=[obj.pk])
 
     return app_list
 
@@ -69,6 +78,15 @@ admin.site.get_app_list = ordered_app_list
 
 
 class HumanAdminMixin:
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name == 'is_active':
+            kwargs['label'] = 'Показывать на сайте'
+        if db_field.name == 'sort':
+            kwargs.update(label='Порядок', help_text='Меньшее число показывается раньше. Можно оставить как есть.')
+        if db_field.name == 'media_type':
+            kwargs['label'] = 'Что добавить'
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
     class Media:
         css = {
             'all': ('css/admin_human.css',),
@@ -90,11 +108,6 @@ class SiteSettingsAdmin(SingleItemAdminMixin, admin.ModelAdmin):
             'description': 'Эти настройки видны в заголовке браузера, шапке и подвале сайта.',
             'fields': ('site_title', 'header_logo_text', 'footer_text', 'start_year'),
         }),
-        ('Новости из ВК', {
-            'description': 'Заполните, если новости будут синхронизироваться из группы ВКонтакте.',
-            'fields': ('vk_group_id',),
-            'classes': ('collapse',),
-        }),
     )
 
 
@@ -104,11 +117,11 @@ class TeacherProfileAdmin(SingleItemAdminMixin, admin.ModelAdmin):
     list_display = ('full_name', 'position', 'photo_preview')
     readonly_fields = ('photo_preview', 'hero_photo_hint')
     fieldsets = (
-        ('Хиро-блок: главный экран сайта', {
+        ('Главный экран сайта', {
             'description': 'Это первое, что посетитель видит на сайте: фото, имя, должность и короткое описание.',
             'fields': ('full_name', 'position', 'description'),
         }),
-        ('Фотография в хиро-блоке', {
+        ('Фотография на главной', {
             'description': 'После загрузки фото сдвиньте и увеличьте его так, чтобы важная часть попала в вертикальную рамку.',
             'fields': ('photo', 'photo_crop_data', 'hero_photo_hint', 'photo_preview'),
         }),
@@ -128,7 +141,7 @@ class TeacherProfileAdmin(SingleItemAdminMixin, admin.ModelAdmin):
         return mark_safe(
             '<div class="admin-help-card">'
             '<strong>Рамка повторяет пропорции фотографии на главном экране.</strong>'
-            '<span>При сохранении сайт получит уже обрезанную картинку, поэтому блок в хиро будет заполнен целиком.</span>'
+            '<span>После сохранения на сайте останется только выбранная часть фото.</span>'
             '</div>'
         )
 
@@ -170,6 +183,9 @@ class WorkMediaItemAdmin(HumanAdminMixin, admin.ModelAdmin):
 
 @admin.register(NewsPost)
 class NewsPostAdmin(HumanAdminMixin, admin.ModelAdmin):
+    def has_change_permission(self, request, obj=None):
+        return False
+
     list_display = ('title', 'published_at', 'vk_post_id', 'image_preview')
     list_filter = ('is_active', 'published_at')
     search_fields = ('title', 'text', 'vk_post_id')
@@ -236,7 +252,7 @@ class SportClubBlockAdmin(SingleItemAdminMixin, admin.ModelAdmin):
     fieldsets = (
         ('Раздел “ССК ПРОФИ”', {
             'description': 'Текст, ссылка на группу и видео спортивного клуба.',
-            'fields': ('title', 'description', 'vk_url', 'video_file', 'video_url', 'is_active'),
+            'fields': ('title', 'description', 'vk_url', 'certificate', 'video_file', 'video_url', 'is_active'),
         }),
     )
 

@@ -220,6 +220,10 @@ class ResourceDocument(ActiveOrderedModel):
 
 
 class SportClubBlock(models.Model):
+    certificate = models.ImageField(
+        'Свидетельство клуба', upload_to='club/certificates/', blank=True,
+        validators=[validate_image_size, validate_image_extension],
+    )
     title = models.CharField('Заголовок', max_length=255, default='ССК “ПРОФИ”')
     description = models.TextField('Описание', blank=True)
     vk_url = models.URLField('Ссылка на группу ВК', blank=True)
