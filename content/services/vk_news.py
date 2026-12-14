@@ -64,8 +64,8 @@ def sync_vk_news():
         response.raise_for_status()
         payload = response.json()
     except requests.RequestException as exc:
-        logger.exception('VK news sync failed while requesting wall.get: %s', exc)
-        return VkNewsSyncResult(ok=False, error=str(exc))
+        logger.error('VK wall.get failed: %s', type(exc).__name__)
+        return VkNewsSyncResult(ok=False, error='VK wall.get request failed.')
     except ValueError as exc:
         logger.exception('VK news sync failed: VK returned invalid JSON: %s', exc)
         return VkNewsSyncResult(ok=False, error='VK returned invalid JSON.')

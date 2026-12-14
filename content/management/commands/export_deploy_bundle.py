@@ -42,6 +42,6 @@ class Command(BaseCommand):
             if media_root.exists():
                 for file_path in media_root.rglob('*'):
                     if file_path.is_file():
-                        archive.write(file_path, file_path.relative_to(settings.BASE_DIR))
+                        archive.write(file_path, Path('media') / file_path.relative_to(media_root))
 
         self.stdout.write(self.style.SUCCESS(f'Deploy bundle created: {archive_path}'))

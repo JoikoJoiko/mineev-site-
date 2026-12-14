@@ -31,6 +31,7 @@
                 {% if teacher.description %}
                     <p>{{ teacher.description|linebreaksbr }}</p>
                 {% endif %}
+                <div class="hero-links"><a href="#work">О моей работе ↓</a><a href="#gto">Нормы ГТО ↗</a></div>
             {% else %}
                 <h1>Профиль преподавателя не заполнен</h1>
                 <p>Добавьте информацию в админке.</p>
@@ -41,10 +42,9 @@
 
 <section class="section" id="work">
     <div class="container">
-        <h2>О моей работе</h2>
-
         {% if work_media %}
             <div class="media-slider" data-slider="work">
+                <h2>О моей работе</h2>
                 <button type="button" class="slider-btn" data-slider-prev aria-label="Предыдущий материал">‹</button>
 
                 <div class="media-frame">
@@ -53,15 +53,11 @@
                             {% if item.media_type == 'image' and item.image %}
                                 <img src="{{ item.image.url }}" alt="{{ item.title }}">
                             {% elif item.media_type == 'video_file' and item.video_file %}
-                                <video src="{{ item.video_file.url }}" controls preload="metadata" playsinline></video>
+                                <video src="{{ item.video_file.url }}" aria-label="{{ item.title }}" controls preload="metadata" playsinline></video>
                             {% elif item.media_type == 'video_url' and item.video_url %}
                                 <a href="{{ item.video_url }}" target="_blank" rel="noopener">
                                     Открыть видео
                                 </a>
-                            {% endif %}
-
-                            {% if item.title %}
-                                <h3>{{ item.title }}</h3>
                             {% endif %}
 
                             {% if item.description %}
@@ -72,8 +68,17 @@
                 </div>
 
                 <button type="button" class="slider-btn" data-slider-next aria-label="Следующий материал">›</button>
+                <div class="lineup" role="group" aria-label="Материалы о работе">
+                    {% for item in work_media %}
+                        <button type="button" aria-pressed="{{ forloop.first|yesno:'true,false' }}">
+                            <b>{{ forloop.counter|stringformat:"02d" }}</b>
+                            <span>{{ item.title }}</span>
+                        </button>
+                    {% endfor %}
+                </div>
             </div>
         {% else %}
+            <h2>О моей работе</h2>
             <p class="empty-text">Материалы пока не добавлены.</p>
         {% endif %}
     </div>
@@ -88,8 +93,8 @@
                 <article class="news-card" data-news-open tabindex="0" role="button">
                     <div>
                         <small>{{ post.published_at|date:"d.m.Y" }}</small>
-                        <h3>{{ post.title }}</h3>
-                        <p>{{ post.text|truncatechars:120 }}</p>
+                        <p>{{ post.text|default:post.title|truncatechars:180 }}</p>
+                        <span>Читать полностью ↗</span>
                     </div>
 
                     <div class="card-image">
@@ -102,7 +107,6 @@
 
                     <div class="news-full-content" hidden>
                         <small>{{ post.published_at|date:"d.m.Y H:i" }}</small>
-                        <h3>{{ post.title }}</h3>
                         <p>{{ post.text|linebreaksbr }}</p>
 
                         {% if post.attachments %}
@@ -144,28 +148,16 @@
     <div class="container">
         <h2>Расписание занятий</h2>
 
-        <div class="file-icons collapsible-list" data-collapsible data-collapsed-count="4">
+        <div class="tickets collapsible-list" data-collapsible data-collapsed-count="4">
             {% for item in schedule_files %}
-                <a href="{{ item.file.url }}" class="file-icon" download data-collapsible-item>
-                    <span class="file-icon__paper">
-                        <span class="file-icon__fold"></span>
-
-                        <span class="file-icon__lines">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </span>
-
-                        <span class="file-icon__type">
-                            {{ item.file_extension }}
-                        </span>
+                <a href="{{ item.file.url }}" class="ticket" download data-collapsible-item>
+                    <span class="ticket-number" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <span class="ticket-copy">
+                        <strong>{{ item.title }}</strong>
+                        {% if item.description %}<small>{{ item.description }}</small>{% endif %}
+                        <span>Скачать · {{ item.file_extension }}</span>
                     </span>
-
-                    <span class="file-icon__title">{{ item.title }}</span>
-
-                    {% if item.description %}
-                        <small class="file-icon__desc">{{ item.description }}</small>
-                    {% endif %}
+                    <span class="ticket-stub" aria-hidden="true">↓</span>
                 </a>
             {% empty %}
                 <p class="empty-text">Файлы расписания пока не добавлены.</p>
@@ -212,33 +204,31 @@
 <section class="section" id="club">
     <div class="container">
         {% if club %}
-            <h2>{{ club.title }}</h2>
-
-            {% if club.description %}
-                <p class="section-description">{{ club.description|linebreaksbr }}</p>
-            {% endif %}
-
-{% if club.vk_url %}
-    <a href="{{ club.vk_url }}" target="_blank" rel="noopener" class="vk-button">
-        <span class="vk-button__icon">VK</span>
-        <span class="vk-button__text">Перейти в группу ВКонтакте</span>
-    </a>
-{% endif %}
-
-            {% if club.certificate %}
-                <a class="club-certificate" href="{{ club.certificate.url }}" target="_blank" rel="noopener">
-                    <img src="{{ club.certificate.url }}" alt="Свидетельство о регистрации {{ club.title }}" loading="lazy">
-                </a>
-            {% endif %}
-            <div class="media-frame">
-                {% if club.video_file %}
-                    <video src="{{ club.video_file.url }}" controls preload="metadata" playsinline></video>
-                {% elif club.video_url %}
-                    <a href="{{ club.video_url }}" target="_blank" rel="noopener">
-                        Открыть видео
+            <div class="club-heading">
+                <div>
+                    <p>Студенческий спортивный клуб</p>
+                    <h2>{{ club.title }}</h2>
+                </div>
+                {% if club.vk_url %}
+                    <a href="{{ club.vk_url }}" target="_blank" rel="noopener" class="vk-button">Группа ВКонтакте ↗</a>
+                {% endif %}
+            </div>
+            {% if club.description %}<p>{{ club.description|linebreaksbr }}</p>{% endif %}
+            <div class="club-gallery">
+                {% if club.video_file or club.video_url %}
+                    <div class="club-film">
+                        {% if club.video_file %}
+                            <video src="{{ club.video_file.url }}" controls preload="metadata" playsinline aria-label="Видео клуба"></video>
+                        {% else %}
+                            <a href="{{ club.video_url }}" target="_blank" rel="noopener">Открыть видео ↗</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                {% if club.certificate %}
+                    <a class="club-award" href="{{ club.certificate.url }}" target="_blank" rel="noopener">
+                        <img src="{{ club.certificate.url }}" alt="Свидетельство о регистрации {{ club.title }}" loading="lazy">
+                        <span>Свидетельство клуба ↗</span>
                     </a>
-                {% else %}
-                    Видео не добавлено
                 {% endif %}
             </div>
         {% else %}
@@ -252,35 +242,27 @@
     <div class="container">
         <h2>Нормы ВСК ГТО</h2>
 
-        <div class="gto-grid collapsible-list" data-collapsible data-collapsed-count="8">
+        <div class="course">
+            <svg class="lanes" aria-hidden="true">
+                <path class="road"/><path class="line"/>
+            </svg>
             {% for stage in gto_stages %}
                 <a
                     href="{{ stage.file.url }}"
-                    class="gto-card"
+                    class="checkpoint"
                     data-pdf-open
                     data-pdf-src="{{ stage.file.url }}"
                     data-pdf-title="{% if stage.title %}{{ stage.title }}{% else %}{{ stage.number }} ступень{% endif %}"
-                    data-collapsible-item
+                    aria-label="Ступень {{ stage.number }}. {{ stage.title }} Открыть нормативы PDF"
                 >
-                    <strong>{{ stage.number }}</strong>
-
-                    {% if stage.title %}
-                        <span>{{ stage.title }}</span>
-                    {% else %}
-                        <span>ступень</span>
-                    {% endif %}
-
-                    <small>Смотреть нормативы</small>
+                    <strong>{{ stage.number|stringformat:"02d" }}</strong>
+                    {% if forloop.first %}<small>Старт</small>{% elif forloop.last %}<small>Финиш</small>{% endif %}
+                    {% if stage.title %}<span>{{ stage.title }}</span>{% endif %}
                 </a>
             {% empty %}
                 <p class="empty-text">Ступени ГТО пока не добавлены.</p>
             {% endfor %}
         </div>
-        {% if gto_stages|length > 8 %}
-            <button type="button" class="show-more-btn" data-collapsible-toggle>
-                Показать все
-            </button>
-        {% endif %}
     </div>
 </section>
 

@@ -4,6 +4,67 @@ Django-сайт преподавателя физической культуры
 
 Репозиторий: https://github.com/JoikoJoiko/mineev-site-
 
+## VPS по IP без домена и TLS
+
+Для Linux с Docker Engine и Compose v2. Откройте для посетителей только TCP-порт сайта (пример 8080). Для SSH оставьте доступ администратору. Установите Git и unzip. На сервере:
+
+```bash
+git clone https://github.com/JoikoJoiko/mineev-site-.git
+cd mineev-site-
+umask 077
+cp .env.example .env
+sed -i "s/^SECRET_KEY=$/SECRET_KEY=$(openssl rand -hex 48)/" .env
+nano .env
+docker compose config -q
+docker compose build
+docker compose run --rm app python manage.py migrate
+```
+
+Задайте SITE_PORT (например 8080 или 80), оставьте DEBUG=False. В ALLOWED_HOSTS указывайте IP без порта. Добавьте сервисный VK_SERVICE_TOKEN для обновления ленты. Не копируйте локальный .env.
+
+Для нового тома выберите один источник данных **до первого запуска сайта**.
+
+* Текущий сайт с контактами и новостями. Передайте приватный site-*.zip через SCP в домашнюю папку сервера, затем выполните:
+
+```bash
+mkdir -m 700 ~/mineev-import
+unzip ~/site-20261214-094121.zip -d ~/mineev-import
+docker compose run --rm -v "$HOME/mineev-import:/import:ro" app python manage.py load_site /import
+```
+
+* Либо публичные материалы из репозитория без контактов: `docker compose run --rm app python manage.py load_site`.
+
+Затем создайте нового администратора и запустите сайт:
+
+```bash
+docker compose run --rm app python manage.py createsuperuser
+docker compose up -d
+docker compose ps
+docker compose logs --tail=30
+curl -I http://185.171.83.215:8080/
+curl -I http://185.171.83.215:8080/admin/
+```
+
+После миграций и сборки статики ожидаются 200 и 404 соответственно. Подставьте выбранный порт. HTTP не шифрует трафик. Вход в админку только через туннель с вашего компьютера:
+
+```bash
+ssh -N -L 8081:127.0.0.1:8081 USER@185.171.83.215
+```
+
+Замените USER на логин SSH. Пока туннель открыт, заходите на http://127.0.0.1:8081/admin/. Не публикуйте порт 8081 наружу. При смене ADMIN_PORT измените правый порт туннеля. Для входа по домену потребуется отдельно настроить HTTPS.
+
+SQLite, загрузки, статика и логи сохраняются в томе site в /data. Не используйте `docker compose down -v`. Перед обновлением остановите запись и сделайте приватную копию:
+
+```bash
+docker compose stop
+mkdir -p backups
+docker compose run --rm -v "$PWD/backups:/backup" app python manage.py export_deploy_bundle --output "/backup/site-db-$(date +%Y%m%d-%H%M%S).zip"
+git pull --ff-only
+docker compose up -d --build --force-recreate
+```
+
+Архив site-db содержит SQLite с аккаунтами. Для восстановления в пустом томе до запуска приложения распакуйте его в /data. Команда load_site предназначена только для снимка с content.json.
+
 ## Быстрый запуск локально
 
 ```bash

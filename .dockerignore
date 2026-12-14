@@ -1,0 +1,10 @@
+*
+!config/
+!content/
+!static/
+!templates/
+!manage.py
+!requirements.txt
+**/__pycache__/
+**/*.pyc
+**/.env

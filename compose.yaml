@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DEBUG: "False"
+      SITE_DATA: /data
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+    volumes:
+      - site:/data
+      - ./deploy:/seed:ro
+    command:
+      - sh
+      - -ec
+      - |
+        python manage.py migrate --noinput
+        python manage.py collectstatic --noinput
+        exec gunicorn config.wsgi:application --bind=0.0.0.0:8000 --threads=4 --timeout=100
+  web:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "${SITE_PORT:-8080}:80"
+      - "127.0.0.1:${ADMIN_PORT:-8081}:81"
+    volumes:
+      - site:/data:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+volumes:
+  site:
